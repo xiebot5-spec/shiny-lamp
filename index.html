@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Do You Love Me?</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+      background: #1c1c1c;
+      padding: 25px;
+      border-radius: 15px;
+    }
+
+    .result-container {
+      display: none;
+    }
+
+    .button-container {
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .yes-btn {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no-btn {
+      background: gray;
+    }
+
+    img {
+      width: 150px;
+    }
+
+    /* Heart Loader */
+    .cssload-main {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .cssload-heart {
+      position: relative;
+      width: 50px;
+      height: 50px;
+    }
+
+    .cssload-heartL,
+    .cssload-heartR {
+      position: absolute;
+      width: 25px;
+      height: 40px;
+      background: red;
+      border-radius: 25px 25px 0 0;
+    }
+
+    .cssload-heartL {
+      left: 0;
+      transform: rotate(-45deg);
+    }
+
+    .cssload-heartR {
+      right: 0;
+      transform: rotate(45deg);
+    }
+
+    .cssload-square {
+      width: 25px;
+      height: 25px;
+      background: red;
+      position: absolute;
+      bottom: 0;
+      left: 12.5px;
+      transform: rotate(45deg);
+    }
+
+    .cssload-shadow {
+      width: 50px;
+      height: 10px;
+      background: rgba(0,0,0,0.5);
+      margin-top: 10px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Question -->
+<div class="question-container container">
+  <img src="https://image2url.com/r2/default/images/1775642817726-ed3c91db-c18c-4f1d-a774-528df06b2e2f.jpg" alt="gif">
+  <h2>Do you love me?</h2>
+
+  <div class="button-container">
+    <button class="yes-btn btn" id="yesBtn">Yes 💖</button>
+    <button class="no-btn btn" id="noBtn">No 😢</button>
+  </div>
+</div>
+
+<!-- Result -->
+<div class="result-container container" id="resultBox">
+  <img src="https://image2url.com/r2/default/images/1775642631548-9433da4d-fe2b-4cb6-a7b5-6e29a9f6003e.jpg" alt="love">
+  <h2>I knew it 😍</h2>
+</div>
+
+<!-- Heart Loader -->
+<div class="cssload-main">
+  <div class="cssload-heart">
+    <span class="cssload-heartL"></span>
+    <span class="cssload-heartR"></span>
+    <span class="cssload-square"></span>
+  </div>
+  <div class="cssload-shadow"></div>
+</div>
+
+<script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const questionBox = document.querySelector(".question-container");
+  const resultBox = document.getElementById("resultBox");
+
+  // Yes click
+  yesBtn.addEventListener("click", () => {
+    questionBox.style.display = "none";
+    resultBox.style.display = "block";
+  });
+
+  // No button runs away
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+</script>
+
+</body>
+</html>
